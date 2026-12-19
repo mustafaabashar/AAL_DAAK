@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شجرة عائلة آل دعاك</title>
-<meta name="claude:search" content="شجرة عائلة آل دعاك للعرض فقط، مرسومة على شكل مروحة نصف دائرية، الجد في المركز والأبناء والأحفاد في حلقات ملونة حوله. يمكن البحث عن أي اسم والتكبير والضغط على الاسم لرؤية نسبه، مع قائمة الأسماء وزر لإرسال ملاحظة عبر واتساب. Read-only family tree fan chart with search.">
+<title>شجرة آل دعاك</title>
+<meta name="claude:search" content="شجرة آل دعاك للعرض فقط، مرسومة على شكل مروحة نصف دائرية، الجد في المركز والأبناء والأحفاد في حلقات ملونة حوله. يمكن البحث عن أي اسم والتكبير والضغط على الاسم لرؤية نسبه، مع قائمة الأسماء وزر لإرسال ملاحظة عبر واتساب. Read-only family tree fan chart with search.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -40,7 +40,7 @@ header p{margin:4px 0 0;color:#c7d3e6;font-size:15px}
 #lg:hover{background:#ffffff1f}
 </style>
 <header><div class="w">
-  <div><h1 data-t="title">شجرة عائلة آل دعاك</h1><p id="hs" data-t="sub">اضغط على أي اسم لترى نسبه.</p></div>
+  <div><h1 data-t="title">شجرة آل دعاك</h1><p id="hs" data-t="sub">اضغط على أي اسم لترى نسبه.</p></div>
   <div class="hr"><div id="prog"><b id="done">0</b> <span data-t="names">اسماً</span> · <b id="gens">0</b> <span data-t="gens">أجيال</span></div><button id="lg" type="button" lang="en">English</button></div>
 </div></header>
 
@@ -183,7 +183,7 @@ for(let a=1;a<=15;a++){const A="a"+a;add(A,"D",a);
 
 let HL=new Set(),ED=false,docs={},title="",db=null,dl=null,sel=null,zoom=1,view="t",nodes={},kids={};
 const $=i=>document.getElementById(i);
-const TX={ar:{title:"شجرة عائلة آل دعاك",sub:"اضغط على أي اسم لترى نسبه.",names:"اسماً",gens:"أجيال",tTree:"الشجرة",tList:"قائمة الأسماء",search:"ابحث عن اسم…",searchL:"بحث",note:"ملاحظة",tip:"كبّر بإصبعين، أو ابحث عن اسمك فوق",noteName:"ملاحظة عن هذا الاسم",done:"تم",ndw:"ملاحظتك تصل لصاحب الشجرة على واتساب: اسم ناقص، أو تصحيح، أو أي معلومة.",yourName:"اسمك (اختياري)",writeNote:"اكتب ملاحظتك هنا",noteFirst:"اكتب الملاحظة أولاً.",sendWa:"إرسال عبر واتساب",cancel:"إلغاء",sendNote:"أرسل ملاحظة",noteAbout:"ملاحظة عن ",thisBox:"هذه الخانة",hint:"كبّر وصغّر بإصبعين أو اضغط مرتين على الشجرة، وحرّكها بإصبع واحد. ابحث عن اسمك في خانة البحث، واضغط على أي اسم لترى نسبه.",noName:"(بدون اسم)",root:"الجذر",gen:"الجيل ",from:" — من نسل: ",more:n=>"و"+n+" نتيجة أخرى، اكتب أكثر لتضييق البحث.",none:"لا يوجد اسم بهذا.",line:"نسل ",under:" اسم تحته",listHint:"اضغط على أي اسم لتراه في الشجرة مع نسبه.",other:"English"},
+const TX={ar:{title:"شجرة آل دعاك",sub:"اضغط على أي اسم لترى نسبه.",names:"اسماً",gens:"أجيال",tTree:"الشجرة",tList:"قائمة الأسماء",search:"ابحث عن اسم…",searchL:"بحث",note:"ملاحظة",tip:"كبّر بإصبعين، أو ابحث عن اسمك فوق",noteName:"ملاحظة عن هذا الاسم",done:"تم",ndw:"ملاحظتك تصل لصاحب الشجرة على واتساب: اسم ناقص، أو تصحيح، أو أي معلومة.",yourName:"اسمك (اختياري)",writeNote:"اكتب ملاحظتك هنا",noteFirst:"اكتب الملاحظة أولاً.",sendWa:"إرسال عبر واتساب",cancel:"إلغاء",sendNote:"أرسل ملاحظة",noteAbout:"ملاحظة عن ",thisBox:"هذه الخانة",hint:"كبّر وصغّر بإصبعين أو اضغط مرتين على الشجرة، وحرّكها بإصبع واحد. ابحث عن اسمك في خانة البحث، واضغط على أي اسم لترى نسبه.",noName:"(بدون اسم)",root:"الجذر",gen:"الجيل ",from:" — من نسل: ",more:n=>"و"+n+" نتيجة أخرى، اكتب أكثر لتضييق البحث.",none:"لا يوجد اسم بهذا.",line:"نسل ",under:" اسم تحته",listHint:"اضغط على أي اسم لتراه في الشجرة مع نسبه.",other:"English"},
  en:{title:"Al-Daak Family Tree",sub:"Tap any name to see their lineage.",names:"names",gens:"generations",tTree:"Tree",tList:"Names list",search:"Search for a name…",searchL:"Search",note:"Send a note",tip:"Pinch to zoom, or search for your name above",noteName:"Note about this name",done:"Done",ndw:"Your note goes to the tree's owner on WhatsApp: a missing name, a correction, or any information.",yourName:"Your name (optional)",writeNote:"Write your note here",noteFirst:"Please write the note first.",sendWa:"Send via WhatsApp",cancel:"Cancel",sendNote:"Send a note",noteAbout:"Note about ",thisBox:"this entry",hint:"Pinch with two fingers or double-tap the tree to zoom, and drag with one finger to move. Search for your name in the search box, and tap any name to see their lineage. Names are written in Arabic.",noName:"(no name)",root:"Root",gen:"Generation ",from:" — descended from: ",more:n=>"and "+n+" more results, type more to narrow the search.",none:"No name matches.",line:"Descendants of ",under:" names below",listHint:"Tap any name to see it in the tree with its lineage.",other:"العربية"}};
 let LG="ar";try{LG=localStorage.getItem("lang")==="en"?"en":"ar"}catch(e){}
 const tr=k=>TX[LG][k];
@@ -320,7 +320,7 @@ $("zo").onclick=()=>setZoom(zoom/1.5);
 function tab(v){view=v;$("tT").setAttribute("aria-selected",v==="t");$("tL").setAttribute("aria-selected",v==="l");
   $("tree").hidden=v!=="t";$("zoom").hidden=v!=="t";$("list").hidden=v!=="l";if(v==="l"){closeEd();list(true)}else draw()}
 {const WA="249123007137";let about=null;
-  const msg=()=>{const n=about&&nodes[about],who=$("nn").value.trim();return "ملاحظة على شجرة عائلة آل دعاك"+(n?"\nعن: "+(n.name||"خانة بدون اسم")+(n.depth>0?" ("+pathOf(n.parent).reverse().join(" ← ")+")":""):"")+(who?"\nمن: "+who:"")+"\n\n"+$("nt").value.trim()};
+  const msg=()=>{const n=about&&nodes[about],who=$("nn").value.trim();return "ملاحظة على شجرة آل دعاك"+(n?"\nعن: "+(n.name||"خانة بدون اسم")+(n.depth>0?" ("+pathOf(n.parent).reverse().join(" ← ")+")":""):"")+(who?"\nمن: "+who:"")+"\n\n"+$("nt").value.trim()};
   const upd=()=>{$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg());if($("nt").value.trim())$("nde").hidden=true};
   const open=id=>{about=id;$("ndt").textContent=id&&nodes[id]?tr("noteAbout")+(nodes[id].name||tr("thisBox")):tr("sendNote");$("nd").hidden=false;upd();setTimeout(()=>$("nt").focus(),30)};
   const close=()=>{$("nd").hidden=true};
@@ -369,7 +369,7 @@ $("list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 async function saveTitle(){delete timers._t;try{if(db)await db.doc("meta/info").set({title});else keepLocal()}catch(e){}}
 
 $("dl").onclick=async()=>{flush();const inner=svg(true),s=`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${PAGE.w}mm" height="${PAGE.h}mm" viewBox="0 0 ${PAGE.w} ${PAGE.h}">`+inner+`</svg>`;
-  try{await dl.save({filename:"شجرة-عائلة-آل-دعاك.svg",data:s});$("note").textContent="تم التنزيل. افتحه في المتصفح وأرسله للمطبعة."}
+  try{await dl.save({filename:"شجرة-آل-دعاك.svg",data:s});$("note").textContent="تم التنزيل. افتحه في المتصفح وأرسله للمطبعة."}
   catch(e){if(e&&e.code!=="declined")$("note").textContent="تعذّر التنزيل هنا. اطلب من Claude ملف PDF جاهزاً للطباعة."}};
 
 draw();
