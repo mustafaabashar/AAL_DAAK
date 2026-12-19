@@ -61,7 +61,10 @@ header p{margin:4px 0 0;color:#c7d3e6;font-size:15px}
 <p id="note"></p>
 
 <style>
-#tree{max-width:1240px;margin:10px auto 0;padding:0 16px}
+#tree{max-width:1240px;margin:10px auto 0;padding:0 16px;position:relative}
+#tip{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:3;background:#0b2545e6;color:#fff;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px #0003;pointer-events:none;white-space:nowrap;max-width:calc(100% - 48px);overflow:hidden;text-overflow:ellipsis;transition:opacity .4s}
+#tip.off{opacity:0}
+#hint{font-weight:600;color:var(--ink)!important}
 #sc{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;max-height:78vh;direction:ltr;touch-action:pan-x pan-y;overscroll-behavior:contain}
 #zoom{display:none!important}
 #svg{display:block;width:100%;height:auto;margin:0 auto}
@@ -77,6 +80,7 @@ header p{margin:4px 0 0;color:#c7d3e6;font-size:15px}
 #hint{font-size:14px;color:var(--soft);margin:8px 2px}
 </style>
 <section id="tree">
+  <div id="tip">كبّر بإصبعين، أو ابحث عن اسمك فوق</div>
   <div id="sc"><svg id="svg" viewBox="0 0 1189 841" xmlns="http://www.w3.org/2000/svg"></svg></div>
   <p id="hint">اضغط على أي اسم لترى نسبه. كبّر وصغّر بإصبعين، أو اضغط مرتين للتكبير. المقاس المعتمد: A0 بالعرض (118.9 × 84.1 سم).</p>
 </section>
@@ -236,7 +240,7 @@ function lbl(n,x,y,f,T,c,b,L){if(!n.name&&!n.sub)return"";const fw=b?' font-weig
   const nl=Math.max([...n.name].length,2),fz=Math.min(f,T*.72,L*.9/(nl*.5)),rest=L*.9-nl*fz*.5-fz,f2=n.sub?Math.min(fz*.62,rest/(([...n.sub].length+2)*.5)):0;
   return `<text x="${x}" y="${y}" font-size="${fz.toFixed(2)}" ${at}${fw}>${esc(n.name)}`+(n.sub&&f2>1?` <tspan font-size="${f2.toFixed(2)}" font-weight="400" opacity=".85">(${esc(n.sub)})</tspan>`:"")+`</text>`}
 function stats(){let t=0,d=0;for(const id in nodes){t++;if(nodes[id].name.trim())d++}$("done").textContent=d;$("total").textContent=t}
-function paint(){$("svg").innerHTML=svg(false);$("svg").setAttribute("viewBox",`0 0 ${PAGE.w} ${PAGE.h}`);const h=$("hint");if(h)h.textContent=`اضغط على أي اسم لترى نسبه. كبّر وصغّر بإصبعين، أو اضغط مرتين للتكبير. مقاس الطباعة: ${(PAGE.w/10).toFixed(0)} × ${(PAGE.h/10).toFixed(0)} سم.`}
+function paint(){$("svg").innerHTML=svg(false);$("svg").setAttribute("viewBox",`0 0 ${PAGE.w} ${PAGE.h}`);const h=$("hint");if(h)h.textContent="كبّر وصغّر بإصبعين أو اضغط مرتين على الشجرة، وحرّكها بإصبع واحد. ابحث عن اسمك في خانة البحث، واضغط على أي اسم لترى نسبه."}
 function draw(){paint();stats();if(view==="l")list(false)}
 
 function pathOf(id){const p=[];let n=nodes[id];while(n&&n.depth>=0){p.unshift(n.name||"(بدون اسم)");n=nodes[n.parent]}return p}
@@ -346,6 +350,10 @@ $("dl").onclick=async()=>{flush();const inner=svg(true),s=`<?xml version="1.0" e
   catch(e){if(e&&e.code!=="declined")$("note").textContent="تعذّر التنزيل هنا. اطلب من Claude ملف PDF جاهزاً للطباعة."}};
 
 draw();
+{const sc=$("sc"),tip=$("tip");
+  if(innerWidth<760){setZoom(3);requestAnimationFrame(()=>{const g=document.querySelector('#svg .n[data-id="D"]');if(!g)return;const a=g.getBoundingClientRect(),b=sc.getBoundingClientRect();sc.scrollLeft+=a.left+a.width/2-(b.left+b.width/2);sc.scrollTop+=a.top+a.height/2-(b.top+b.height*.6)})}
+  const hide=()=>tip.classList.add("off");
+  ["pointerdown","wheel","touchstart"].forEach(t=>sc.addEventListener(t,hide,{once:true,passive:true}));$("q").addEventListener("focus",hide,{once:true})}
 (async()=>{
   let to=setTimeout(()=>{$("note").textContent="جاري تحميل آخر الأسماء…"},10000);
   try{dl=await window.claude?.use("downloads")}catch(e){}
