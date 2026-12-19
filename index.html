@@ -32,7 +32,7 @@ header p{margin:4px 0 0;color:#c7d3e6;font-size:15px}
 </style>
 <header><div class="w">
   <div><h1>شجرة عائلة آل دعاك</h1><p id="hs">اضغط على أي اسم لترى نسبه.</p></div>
-  <div id="prog">تمت كتابة <b id="done">0</b> من <span id="total">0</span> اسم</div>
+  <div id="prog"><b id="done">0</b> اسماً · <b id="gens">0</b> أجيال</div>
 </div></header>
 
 <style>
@@ -92,7 +92,7 @@ header p{margin:4px 0 0;color:#c7d3e6;font-size:15px}
 #ed .row button{flex:1 1 auto}
 #edp{font-size:14px;color:var(--soft)}
 button.del{color:#b42318;border-color:#f1c4bf}
-.ro .f button,.ro .add,.ro #ek,.ro #es,.ro #ex{display:none!important}
+.ro .f button:not(.nm),.ro .add,.ro #ek,.ro #es,.ro #ex{display:none!important}
 .ro #ed input{border-color:transparent;background:transparent;padding:0}
 </style>
 <div id="ed" hidden><div class="w">
@@ -116,7 +116,11 @@ button.del{color:#b42318;border-color:#f1c4bf}
 .g>summary .c{font-weight:400;font-size:14px;color:var(--soft);margin-inline-start:auto}
 .g .b{padding:4px 14px 14px}
 .f{display:flex;gap:8px;align-items:center;margin:6px 0}
-.f label{flex:0 0 auto;font-size:13px;color:var(--soft);width:4.6em}
+.f .no{flex:0 0 auto;font-size:13px;color:var(--soft);min-width:1.6em}
+.f .nm{flex:1;display:block;text-align:start;border:0;background:transparent;padding:6px 4px;min-height:40px;border-radius:8px}
+.f .nm:hover{background:var(--bg)}
+.f .nm b{font-weight:600}
+.f .nm span{display:block;font-size:13px;color:var(--soft);line-height:1.4}
 .f button{flex:0 0 44px;padding:0;font-size:18px}
 .d2{margin-inline-start:8px;border-inline-start:2px solid var(--line);padding-inline-start:10px}
 .d3{margin-inline-start:22px}
@@ -239,7 +243,7 @@ function lbl(n,x,y,f,T,c,b,L){if(!n.name&&!n.sub)return"";const fw=b?' font-weig
   if(n.sub&&T>=16){const f1=Math.min(f,T*(L>200?.58:.45),L*.9/(Math.max([...n.name].length,3)*.5)),f2=Math.min(T*(L>200?.16:.22),L*.94/([...n.sub].length*.5));return `<text x="${x}" y="${(y-T*.14).toFixed(2)}" font-size="${f1.toFixed(2)}" ${at}${fw}>${esc(n.name)}</text><text x="${x}" y="${(y+T*.3).toFixed(2)}" font-size="${f2.toFixed(2)}" ${at} opacity=".85">${esc(n.sub)}</text>`}
   const nl=Math.max([...n.name].length,2),fz=Math.min(f,T*.72,L*.9/(nl*.5)),rest=L*.9-nl*fz*.5-fz,f2=n.sub?Math.min(fz*.62,rest/(([...n.sub].length+2)*.5)):0;
   return `<text x="${x}" y="${y}" font-size="${fz.toFixed(2)}" ${at}${fw}>${esc(n.name)}`+(n.sub&&f2>1?` <tspan font-size="${f2.toFixed(2)}" font-weight="400" opacity=".85">(${esc(n.sub)})</tspan>`:"")+`</text>`}
-function stats(){let t=0,d=0;for(const id in nodes){t++;if(nodes[id].name.trim())d++}$("done").textContent=d;$("total").textContent=t}
+function stats(){let d=0,g=0;for(const id in nodes){const n=nodes[id];if(n.name.trim()){d++;g=Math.max(g,n.depth)}}$("done").textContent=d;$("gens").textContent=g}
 function paint(){$("svg").innerHTML=svg(false);$("svg").setAttribute("viewBox",`0 0 ${PAGE.w} ${PAGE.h}`);const h=$("hint");if(h)h.textContent="كبّر وصغّر بإصبعين أو اضغط مرتين على الشجرة، وحرّكها بإصبع واحد. ابحث عن اسمك في خانة البحث، واضغط على أي اسم لترى نسبه."}
 function draw(){paint();stats();if(view==="l")list(false)}
 
@@ -326,21 +330,19 @@ function list(force){
   if(!force&&s===sig){document.querySelectorAll("#list input[data-id]").forEach(i=>{if(i!==document.activeElement&&nodes[i.dataset.id])i.value=nodes[i.dataset.id].name});return}
   if(!force&&document.activeElement&&document.activeElement.closest("#list"))return;
   sig=s;const open=new Set([...document.querySelectorAll("#list details[open]")].map(d=>d.dataset.id));
-  const f=(n,lab)=>`<div class="f"><label>${lab}</label><input data-id="${n.id}" value="${esc(n.name)}" placeholder="${ED?"اكتب الاسم":""}"${ED?"":" readonly"}>`+
-    (n.depth>=0&&n.depth<MAXD?`<button data-a="${n.id}" aria-label="إضافة ابن" title="إضافة ابن أو بنت">+</button>`:"")+
-    (n.depth!==0?`<button data-x="${n.id}" aria-label="حذف" title="حذف">×</button>`:"")+`</div>`;
-  const rec=p=>K(p).map((c,i)=>`<div class="d2">`+f(c,"ابن "+(i+1))+rec(c.id)+`</div>`).join("");
-  let h=`<div class="lt">العنوان</div><div class="f"><label>عنوان الشجرة</label><input id="ttl" value="${esc(title)}" placeholder="شجرة عائلة …"${ED?"":" readonly"}></div>`;
+  const f=(n,lab)=>`<div class="f"><span class="no">${lab}</span><button class="nm" data-go="${n.id}"><b>${esc(n.name)||"(بدون اسم)"}</b>${n.sub?`<span>${esc(n.sub)}</span>`:""}</button></div>`;
+  const rec=p=>K(p).map((c,i)=>`<div class="d2">`+f(c,(i+1)+".")+rec(c.id)+`</div>`).join("");
+  let h="";
   ["T","Tx1"].forEach(rid=>{const rt=nodes[rid];if(!rt)return;
-    h+=`<div class="lt">نسل ${esc(rt.name)||"الجذر"}</div>`+f(rt,"الجذر");
-    K(rid).forEach((a,i)=>{h+=`<details class="g" data-id="${a.id}"${open.has(a.id)?" open":""}><summary><span>${i+1}. ${esc(a.name)||"ابن بدون اسم"}</span><span class="c">${desc(a.id)} اسم تحته</span></summary><div class="b">`+f(a,"الاسم")+rec(a.id)+`</div></details>`});
-    h+=`<button class="add" data-a="${rid}">+ ابن جديد لـ${esc(rt.name)||"الجذر"}</button>`});
-  h+=`<p style="font-size:14px;color:var(--soft)">زر + يضيف ابناً أو بنتاً تحت الاسم، وزر × يحذفه. لكتابة الزوج أو الزوجة أو الأم تحت الاسم، اضغط على المستطيل في تبويب الشجرة.</p>`;
+    h+=`<div class="lt">نسل ${esc(rt.name)||"الجذر"}</div>`+f(rt,"");
+    K(rid).forEach((a,i)=>{h+=`<details class="g" data-id="${a.id}"${open.has(a.id)?" open":""}><summary><span>${i+1}. ${esc(a.name)||"(بدون اسم)"}</span><span class="c">${desc(a.id)} اسم تحته</span></summary><div class="b">`+f(a,"")+rec(a.id)+`</div></details>`})});
+  h+=`<p style="font-size:14px;color:var(--soft)">اضغط على أي اسم لتراه في الشجرة مع نسبه.</p>`;
   $("list").innerHTML=h;
 }
 $("list").addEventListener("input",e=>{if(!ED)return;const i=e.target;if(i.id==="ttl"){title=i.value;clearTimeout(timers._t);timers._t=setTimeout(saveTitle,600);return}
   if(i.dataset.id){setName(i.dataset.id,i.value);const s=i.closest("details");if(s&&s.dataset.id===i.dataset.id)s.querySelector("summary span").textContent=i.value||"ابن بدون اسم"}});
 $("list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.go){goTo(b.dataset.go);return}
   if(b.dataset.a){flush();const id=addKid(b.dataset.a);stats();list(true);const i=document.querySelector(`#list input[data-id="${id}"]`);if(i){i.closest("details")?.setAttribute("open","");i.focus()}}
   if(b.dataset.x){if(b.dataset.armed){del(b.dataset.x);stats();list(true)}else{b.dataset.armed=1;b.textContent="؟";b.title="اضغط مرة ثانية للحذف";setTimeout(()=>{delete b.dataset.armed;b.textContent="×"},3000)}}});
 async function saveTitle(){delete timers._t;try{if(db)await db.doc("meta/info").set({title});else keepLocal()}catch(e){}}
