@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شجرة عائلة آل دعاك</title>
+<meta name="claude:search" content="شجرة عائلة آل دعاك للعرض فقط، مرسومة على شكل مروحة نصف دائرية، الجد في المركز والأبناء والأحفاد في حلقات ملونة حوله. يمكن البحث عن أي اسم والتكبير والضغط على الاسم لرؤية نسبه، مع تبويب لقائمة الأسماء. Read-only family tree fan chart with search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fa,#0b1526);--card:light-dark(#ffffff,#13213a);--ink:light-dark(#0b2545,#e8eef8);--soft:light-dark(#5a6b85,#9fb0c8);--line:light-dark(#d5deea,#26385a);--navy:#0b2545;--acc:#c9a227}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Naskh Arabic",Tahoma,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input{font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="ro">
+
+<style>
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+header .w{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;justify-content:space-between}
+header h1{margin:0;font:700 34px/1.1 Amiri,serif}
+header p{margin:4px 0 0;color:#c7d3e6;font-size:15px}
+#prog{font-size:15px;color:#fff;background:#ffffff1f;border-radius:999px;padding:6px 14px;white-space:nowrap}
+#prog b{color:var(--acc)}
+</style>
+<header><div class="w">
+  <div><h1>شجرة عائلة آل دعاك</h1><p id="hs">اضغط على أي اسم لترى نسبه.</p></div>
+  <div id="prog">تمت كتابة <b id="done">0</b> من <span id="total">0</span> اسم</div>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .w{max-width:1240px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.tabs button{border:0;min-height:40px}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.sp{flex:1}
+#zoom{display:flex;gap:4px;align-items:center}
+#zoom button{width:44px;padding:0;font-size:20px}
+#zl{min-width:52px;text-align:center;font-size:14px;color:var(--soft)}
+#note{font-size:14px;color:var(--soft);max-width:1240px;margin:8px auto 0;padding:0 16px}
+</style>
+<div class="bar"><div class="w">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tT" aria-selected="true">الشجرة</button>
+    <button role="tab" id="tL" aria-selected="false">قائمة الأسماء</button>
+  </div>
+  <div id="qw"><input id="q" type="search" placeholder="ابحث عن اسم…" autocomplete="off" aria-label="بحث"><div id="qr" hidden></div></div>
+  <div id="zoom"><button id="zo" aria-label="تصغير">−</button><span id="zl">100%</span><button id="zi" aria-label="تكبير">+</button></div>
+  <span class="sp"></span>
+  <button id="dl" class="pri" hidden>تنزيل للطباعة</button>
+</div></div>
+<p id="note"></p>
+
+<style>
+#tree{max-width:1240px;margin:10px auto 0;padding:0 16px}
+#sc{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;max-height:78vh;direction:ltr;touch-action:pan-x pan-y;overscroll-behavior:contain}
+#zoom{display:none!important}
+#svg{display:block;width:100%;height:auto}
+#svg .n{cursor:pointer}
+#svg .n:hover rect{stroke:#c9a227;stroke-width:.8}
+#svg .sel rect{stroke:#c9a227!important;stroke-width:4!important}
+#svg .hit rect{stroke:#e11d48!important;stroke-width:4!important}
+#qw{position:relative;flex:1 1 220px;max-width:360px}
+#qr{position:absolute;top:48px;inset-inline:0;z-index:9;background:var(--card);border:1px solid var(--line);border-radius:12px;max-height:60vh;overflow:auto;box-shadow:0 10px 30px #0003}
+#qr button{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 12px;min-height:44px;background:transparent}
+#qr button b{display:block;font-size:16px}#qr button span{font-size:13px;color:var(--soft)}
+#qr p{margin:0;padding:12px;color:var(--soft);font-size:14px}
+#hint{font-size:14px;color:var(--soft);margin:8px 2px}
+</style>
+<section id="tree">
+  <div id="sc"><svg id="svg" viewBox="0 0 1189 841" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <p id="hint">اضغط على أي اسم لترى نسبه. كبّر وصغّر بإصبعين، أو اضغط مرتين للتكبير. المقاس المعتمد: A0 بالعرض (118.9 × 84.1 سم).</p>
+</section>
+
+<style>
+#ed{position:sticky;bottom:0;z-index:6;background:var(--card);border-top:2px solid var(--acc);box-shadow:0 -6px 20px #0002}
+#ed .w{max-width:1240px;margin:auto;padding:12px 16px;display:grid;gap:8px}
+#ed .row{display:flex;flex-wrap:wrap;gap:8px}
+#ed .row button{flex:1 1 auto}
+#edp{font-size:14px;color:var(--soft)}
+button.del{color:#b42318;border-color:#f1c4bf}
+.ro .f button,.ro .add,.ro #ek,.ro #es,.ro #ex{display:none!important}
+.ro #ed input{border-color:transparent;background:transparent;padding:0}
+</style>
+<div id="ed" hidden><div class="w">
+  <div id="edp"></div>
+  <input id="edn" placeholder="اكتب الاسم" autocomplete="off">
+  <input id="eds" placeholder="سطر صغير تحت الاسم: الزوج أو الزوجة، أو الأم" autocomplete="off" style="font-size:16px;min-height:40px">
+  <div class="row">
+    <button id="ek">+ ابن أو بنت</button>
+    <button id="es">+ أخ أو أخت بجانبه</button>
+    <button id="ex" class="del">حذف</button>
+    <button id="ec" class="pri">تم</button>
+  </div>
+</div></div>
+
+<style>
+#list{max-width:900px;margin:10px auto 40px;padding:0 16px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.g>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;font-weight:600}
+.g>summary::-webkit-details-marker{display:none}
+.g>summary .c{font-weight:400;font-size:14px;color:var(--soft);margin-inline-start:auto}
+.g .b{padding:4px 14px 14px}
+.f{display:flex;gap:8px;align-items:center;margin:6px 0}
+.f label{flex:0 0 auto;font-size:13px;color:var(--soft);width:4.6em}
+.f button{flex:0 0 44px;padding:0;font-size:18px}
+.d2{margin-inline-start:8px;border-inline-start:2px solid var(--line);padding-inline-start:10px}
+.d3{margin-inline-start:22px}
+.add{margin:6px 0 2px;font-size:14px;min-height:40px}
+.lt{font:700 22px/1.2 Amiri,serif;margin:18px 0 8px}
+</style>
+<section id="list" hidden></section>
+
+<script type="application/json" id="snap">{"docs": {"A1k5": {"add": true, "name": "بتول", "ord": 5, "parent": "a1", "sub": "توفيت قبل أن تتزوج"}, "A1k6": {"add": true, "name": "فاطمة", "ord": 6, "parent": "a1", "sub": "تُلقّب ستونة — زوجها: محمد بن الطاهر بن دعاك"}, "A2k5": {"add": true, "name": "عبد الرحمن", "ord": 5, "parent": "a2", "sub": "زوجته: فاطمة بنت أحمد بن دعاك"}, "A2k6": {"add": true, "name": "مهدية", "ord": 6, "parent": "a2", "sub": "زوجها: محمود بن محمد بن دعاك — أبناؤها في فرعه"}, "A3k10": {"add": true, "name": "بتوهب", "ord": 10, "parent": "a3", "sub": "زوجها: ود المكي"}, "A3k5": {"add": true, "name": "أبكر", "ord": 5, "parent": "a3", "sp": "a2b2", "sub": "زوجته: نفيسة بنت الطاهر بن دعاك"}, "A3k6": {"add": true, "name": "نفيسة", "ord": 6, "parent": "a3", "sub": "زوجها: ود حنين"}, "A3k7": {"add": true, "name": "المدني", "ord": 7, "parent": "a3", "sub": "زوجته: فاطمة بنت الطيب"}, "A3k8": {"add": true, "name": "مسرة", "ord": 8, "parent": "a3", "sub": "تزوجت أكثر من مرة ولم تنجب"}, "A3k9": {"add": true, "name": "زينب", "ord": 9, "parent": "a3", "sub": "زوجها: محمد فضل المولى"}, "AB": {"add": true, "name": "عبد الله", "ord": 1, "parent": "m2s2c1d1"}, "AB1": {"add": true, "name": "يونس", "ord": 1, "parent": "AB"}, "AB2": {"add": true, "name": "عبد المنعم", "ord": 2, "parent": "AB"}, "AB3": {"add": true, "name": "محمد", "ord": 3, "parent": "AB"}, "AB34": {"add": true, "name": "فاطمة", "ord": 4, "parent": "a1b3", "sp": "a1b1c2", "sub": "زوجها: عبد الله بن أحمد بن محمد بن دعاك — أبناؤها في فرعه"}, "AB35": {"add": true, "name": "كلثوم", "ord": 5, "parent": "a1b3", "sp": "HS4", "sub": "زوجها: عبد الكافي بن أحمد بن محمد بن دعاك — أبناؤها في فرعه"}, "AB4": {"add": true, "name": "سمية", "ord": 4, "parent": "AB"}, "AB5": {"add": true, "name": "فاطمة", "ord": 5, "parent": "AB"}, "AB6": {"add": true, "name": "نجيب", "ord": 6, "parent": "AB"}, "AH1": {"add": true, "name": "الطيب", "ord": 1, "parent": "HH3"}, "AH2": {"add": true, "name": "عمر", "ord": 2, "parent": "HH3"}, "AH3": {"add": true, "name": "فاطمة", "ord": 3, "parent": "HH3", "sp": "R5a4", "sub": "زوجها: الطاهر بن مصطفى"}, "AJ1": {"add": true, "name": "إبراهيم", "ord": 1, "parent": "m2s4c1d1"}, "AJ2": {"add": true, "name": "محجوب", "ord": 2, "parent": "m2s4c1d1"}, "AM1": {"add": true, "name": "", "ord": 1, "parent": "a1b3c2", "sub": "ابن — الاسم لاحقاً"}, "AM2": {"add": true, "name": "", "ord": 2, "parent": "a1b3c2", "sub": "ابن — الاسم لاحقاً"}, "AQ1": {"add": true, "name": "خضر", "ord": 1, "parent": "a1b2c1"}, "AQ2": {"add": true, "name": "عبد الله", "ord": 2, "parent": "a1b2c1"}, "AQ3": {"add": true, "name": "عوض", "ord": 3, "parent": "a1b2c1"}, "AQ4": {"add": true, "name": "فاطمة", "ord": 4, "parent": "a1b2c1"}, "AQ5": {"add": true, "name": "حنان", "ord": 5, "parent": "a1b2c1"}, "AQ6": {"add": true, "name": "آمنة", "ord": 6, "parent": "a1b2c1"}, "AQ7": {"add": true, "name": "عوضية", "ord": 7, "parent": "a1b2c1"}, "AR1": {"add": true, "name": "ختم", "ord": 1, "parent": "A2k5", "sub": "أمها: فاطمة بنت أحمد"}, "AR2": {"add": true, "name": "النور", "ord": 2, "parent": "A2k5", "sub": "أمه: فاطمة بنت أحمد"}, "AR3": {"add": true, "name": "التومة", "ord": 3, "parent": "A2k5", "sub": "أمها: فاطمة بنت أحمد"}, "AR4": {"add": true, "name": "آمنة", "ord": 4, "parent": "A2k5", "sub": "أمها: فاطمة بنت أحمد"}, "AR5": {"add": true, "name": "مريم", "ord": 5, "parent": "A2k5", "sub": "أمها: فاطمة بنت أحمد"}, "AS1": {"add": true, "name": "كباشي", "ord": 1, "parent": "a3b4", "sub": "أمه: عائشة بنت مصطفى"}, "AS2": {"add": true, "name": "علي", "ord": 2, "parent": "a3b4", "sub": "أمه: عائشة بنت مصطفى"}, "AS3": {"add": true, "name": "حسن", "ord": 3, "parent": "a3b4", "sub": "أمه: عائشة بنت مصطفى"}, "AS4": {"add": true, "name": "شبك النور", "ord": 4, "parent": "a3b4", "sub": "أمها: عائشة بنت مصطفى"}, "BK1": {"add": true, "name": "خديجة", "ord": 1, "parent": "A3k5", "sub": "أمها: نفيسة بنت الطاهر"}, "BL1": {"add": true, "name": "فاطمة", "ord": 5, "parent": "a3b4", "sub": "أمها: بنت بلك"}, "BL2": {"add": true, "name": "حامد", "ord": 6, "parent": "a3b4", "sub": "أمه: بنت بلك"}, "BS1": {"add": true, "name": "فاطمة", "ord": 1, "parent": "a2b1c1", "sub": "تُلقّب ستونة"}, "BS2": {"add": true, "name": "عائشة", "ord": 2, "parent": "a2b1c1", "sub": "تُلقّب سيدة"}, "BS3": {"add": true, "name": "آمنة", "ord": 3, "parent": "a2b1c1"}, "BS4": {"add": true, "name": "", "ord": 4, "parent": "a2b1c1"}, "BS5": {"add": true, "name": "حيدر", "ord": 5, "parent": "a2b1c1"}, "BS6": {"add": true, "name": "بدرية", "ord": 6, "parent": "a2b1c1"}, "BS7": {"add": true, "name": "نعيمة", "ord": 7, "parent": "a2b1c1"}, "BS8": {"add": true, "name": "عمر", "ord": 8, "parent": "a2b1c1"}, "BW1": {"add": true, "name": "حمد", "ord": 1, "parent": "A3k10"}, "D": {"name": "دعاك", "sub": "زوجتاه: حسينة بنت محمود (حلة كلي)، وزوجة من حلة يونس"}, "F7m4": {"add": true, "name": "العوض", "ord": 4, "parent": "a7b1"}, "F7n5": {"add": true, "name": "مرغني", "ord": 5, "parent": "a7b2"}, "F7n6": {"add": true, "name": "بلة", "ord": 6, "parent": "a7b2"}, "FA1": {"add": true, "name": "وداد", "ord": 1, "parent": "a1b1c2"}, "FA2": {"add": true, "name": "جمال", "ord": 2, "parent": "a1b1c2"}, "FA3": {"add": true, "name": "جلال", "ord": 3, "parent": "a1b1c2"}, "FA4": {"add": true, "name": "نادية", "ord": 4, "parent": "a1b1c2"}, "FA5": {"add": true, "name": "رحاب", "ord": 5, "parent": "a1b1c2"}, "FA6": {"add": true, "name": "إيمان", "ord": 6, "parent": "a1b1c2"}, "FZ1": {"add": true, "name": "زهرة", "ord": 1, "parent": "m2s4c1d2"}, "FZ2": {"add": true, "name": "فاطمة", "ord": 1, "parent": "FZ1"}, "GF1": {"add": true, "name": "غفيرة", "ord": 1, "parent": "R5a4", "sub": "أمها: فاطمة بنت أحمد بن حاج حمد"}, "HH3": {"add": true, "name": "أحمد", "ord": 3, "parent": "m2s4c1", "sub": "زوجته: زينب بنت ورّاق"}, "HH4": {"add": true, "name": "مصطفى", "ord": 4, "parent": "m2s4c1", "sp": "a5b3", "sub": "زوجته: آمنة بنت الريح بن دعاك"}, "HH5": {"add": true, "name": "الماحي", "ord": 5, "parent": "m2s4c1"}, "HH6": {"add": true, "name": "أم نعيم", "ord": 6, "parent": "m2s4c1", "sp": "a1", "sub": "زوجها: محمد بن دعاك — أبناؤها في فرعه"}, "HK1": {"add": true, "name": "محجوب", "ord": 1, "parent": "a1b2c4"}, "HS4": {"add": true, "name": "عبد الكافي", "ord": 4, "parent": "a1b1", "sub": "زوجته: كلثوم بنت عباس بن محمد بن دعاك"}, "HS5": {"add": true, "name": "عبد الملك", "ord": 5, "parent": "a1b1"}, "HS6": {"add": true, "name": "فاطمة", "ord": 6, "parent": "a1b1"}, "HS7": {"add": true, "name": "زينب", "ord": 7, "parent": "a1b1"}, "HS8": {"add": true, "name": "حليمة", "ord": 8, "parent": "a1b1"}, "HS9": {"add": true, "name": "العفاية", "ord": 9, "parent": "a1b1"}, "IB1": {"add": true, "name": "صلاح", "ord": 1, "parent": "R5a5"}, "IB2": {"add": true, "name": "عصام", "ord": 2, "parent": "R5a5"}, "IB3": {"add": true, "name": "جلال", "ord": 3, "parent": "R5a5"}, "IB4": {"add": true, "name": "معاوية", "ord": 4, "parent": "R5a5"}, "IB5": {"add": true, "name": "رجاء", "ord": 5, "parent": "R5a5"}, "IB6": {"add": true, "name": "منال", "ord": 6, "parent": "R5a5"}, "IB7": {"add": true, "name": "درية", "ord": 7, "parent": "R5a5"}, "IL4": {"add": true, "name": "أحمد", "ord": 4, "parent": "a3b3"}, "IL5": {"add": true, "name": "الدسوقي", "ord": 5, "parent": "a3b3"}, "IM1": {"add": true, "name": "عبد الماجد", "ord": 1, "parent": "a1b2c2"}, "IM2": {"add": true, "name": "عوض", "ord": 2, "parent": "a1b2c2"}, "IM3": {"add": true, "name": "حوى", "ord": 3, "parent": "a1b2c2"}, "KG1": {"add": true, "name": "فضل المولى", "ord": 1, "parent": "MM5"}, "KH4": {"add": true, "name": "السارة", "ord": 4, "parent": "a2b3", "sub": "أمها من الرنك — زوجها: عبد القادر بن محمود بن محمد بن دعاك، أبناؤها في فرعه"}, "KH5": {"add": true, "name": "خديجة", "ord": 5, "parent": "a2b3", "sub": "أمها من الرنك"}, "KL1": {"add": true, "name": "عادل", "ord": 1, "parent": "HS4"}, "KL2": {"add": true, "name": "الزين", "ord": 2, "parent": "HS4"}, "KL3": {"add": true, "name": "حامد", "ord": 3, "parent": "HS4"}, "KL4": {"add": true, "name": "خديجة", "ord": 4, "parent": "HS4"}, "KL5": {"add": true, "name": "عايد", "ord": 5, "parent": "HS4"}, "KL6": {"add": true, "name": "جعفر", "ord": 6, "parent": "HS4"}, "KL7": {"add": true, "name": "مواهب", "ord": 7, "parent": "HS4"}, "L1": {"name": "محمد"}, "L2": {"name": "طه"}, "L3": {"name": "آمنة"}, "MA1": {"add": true, "name": "عماد", "ord": 1, "parent": "a1b3c1"}, "MA2": {"add": true, "name": "عباس", "ord": 2, "parent": "a1b3c1"}, "MA3": {"add": true, "name": "أميرة", "ord": 3, "parent": "a1b3c1"}, "MD1": {"add": true, "name": "نعمات", "ord": 1, "parent": "A3k7"}, "MD2": {"add": true, "name": "جعفر", "ord": 2, "parent": "A3k7"}, "MD3": {"add": true, "name": "بشير", "ord": 3, "parent": "A3k7"}, "MD4": {"add": true, "name": "علي", "ord": 4, "parent": "A3k7"}, "MD5": {"add": true, "name": "مجذوب", "ord": 5, "parent": "A3k7"}, "MD6": {"add": true, "name": "سعد", "ord": 6, "parent": "A3k7"}, "MD7": {"add": true, "name": "عوض", "ord": 7, "parent": "A3k7"}, "MH1": {"add": true, "name": "مدينة", "ord": 1, "parent": "HH5"}, "MH2": {"add": true, "name": "نفيسة", "ord": 2, "parent": "HH5"}, "MH3": {"add": true, "name": "عثمان", "ord": 3, "parent": "HH5"}, "MH4": {"add": true, "name": "محمد سعيد", "ord": 4, "parent": "HH5"}, "MH5": {"add": true, "name": "الريح", "ord": 5, "parent": "HH5"}, "MM5": {"add": true, "name": "خادم الله", "ord": 5, "parent": "a1b2", "sub": "زوجها: محمد كيغا"}, "MM6": {"add": true, "name": "عطا الفضيل", "ord": 6, "parent": "a1b2", "sub": "لم يتزوج ولم ينجب"}, "NF1": {"add": true, "name": "محمد", "ord": 1, "parent": "a3b2", "sub": "أمه: نفيسة بنت مصطفى"}, "NF2": {"add": true, "name": "عوض", "ord": 2, "parent": "a3b2", "sub": "أمه: نفيسة بنت مصطفى"}, "NF3": {"add": true, "name": "التجاني", "ord": 3, "parent": "a3b2", "sub": "أمه: نفيسة بنت مصطفى"}, "NF4": {"add": true, "name": "عائشة", "ord": 4, "parent": "a3b2", "sub": "أمها: نفيسة بنت مصطفى"}, "NF5": {"add": true, "name": "آمنة", "ord": 5, "parent": "a3b2", "sub": "أمها: نفيسة بنت مصطفى"}, "NF6": {"add": true, "name": "حليمة", "ord": 6, "parent": "a3b2", "sub": "أمها: نفيسة بنت مصطفى"}, "NF7": {"add": true, "name": "سارة", "ord": 7, "parent": "a3b2", "sub": "أمها: نفيسة بنت مصطفى"}, "NF8": {"add": true, "name": "سعيدة", "ord": 8, "parent": "a3b2", "sub": "أمها: نفيسة بنت مصطفى"}, "NH1": {"add": true, "name": "أم هاني", "ord": 1, "parent": "A3k6"}, "NH2": {"add": true, "name": "أم بشاير", "ord": 2, "parent": "A3k6"}, "O5": {"add": true, "name": "سيدة", "ord": 5, "parent": "a4"}, "O6": {"add": true, "name": "نفيسة", "ord": 6, "parent": "a4", "sub": "تزوجت أكثر من مرة ولم تنجب — آخرهم: خالد محمد الطاهر دعاك"}, "O7": {"add": true, "name": "فاطمة", "ord": 7, "parent": "a4"}, "OB4": {"add": true, "name": "بلالة", "ord": 4, "parent": "a4b1"}, "OB5": {"add": true, "name": "الحاج", "ord": 5, "parent": "a4b1"}, "OB6": {"add": true, "name": "الجعلي", "ord": 6, "parent": "a4b1"}, "OK4": {"add": true, "name": "معتصم", "ord": 4, "parent": "a4b3"}, "OS1": {"add": true, "name": "سلمة", "ord": 1, "parent": "O5"}, "OS2": {"add": true, "name": "عائشة", "ord": 2, "parent": "O5"}, "OS3": {"add": true, "name": "عمر", "ord": 3, "parent": "O5"}, "OS4": {"add": true, "name": "بلة", "ord": 4, "parent": "O5"}, "OS5": {"add": true, "name": "عبيد", "ord": 5, "parent": "O5"}, "OS6": {"add": true, "name": "الشاذلي", "ord": 6, "parent": "O5"}, "OT5": {"add": true, "name": "أحمد", "ord": 5, "parent": "a4b2"}, "OT6": {"add": true, "name": "عبيد", "ord": 6, "parent": "a4b2"}, "OT7": {"add": true, "name": "التوم", "ord": 7, "parent": "a4b2"}, "Q1": {"name": "سكينة", "sub": "زوجها: مرغني سومي"}, "Q1a": {"name": "آمنة"}, "Q2": {"name": "فضل المولى", "sub": "زوجتاه: عائشة المبارك، خديجة مصطفى حاج حمد"}, "Q2a": {"name": "عوضية", "sub": "أمها: عائشة المبارك"}, "Q2b": {"name": "أماني", "sub": "أمها: عائشة المبارك"}, "Q2c": {"name": "وليد", "sub": "أمه: عائشة المبارك"}, "Q2d": {"name": "فاطمة", "sub": "أمها: خديجة بنت مصطفى — زوجها: الحاج عبد العاطي"}, "Q3": {"name": "سعدية", "sp": "R5a4", "sub": "زوجها: الطاهر بن مصطفى بن حاج حمد"}, "Q3k1": {"add": true, "name": "آسيا", "ord": 2, "parent": "R5a4", "sub": "أمها: سعدية بنت محمد عوض الله"}, "Q3k2": {"add": true, "name": "إنصاف", "ord": 3, "parent": "R5a4", "sub": "أمها: سعدية بنت محمد عوض الله"}, "Q3k3": {"add": true, "name": "جعفر", "ord": 4, "parent": "R5a4", "sub": "أمه: سعدية بنت محمد عوض الله"}, "R5a4": {"add": true, "name": "الطاهر", "ord": 4, "parent": "HH4", "sub": "أمه: آمنة بنت الريح بن دعاك — زوجتاه: فاطمة بنت أحمد، سعدية بنت محمد عوض الله"}, "R5a5": {"add": true, "name": "إبراهيم", "ord": 5, "parent": "HH4", "sub": "أمه: آمنة بنت الريح بن دعاك"}, "R5m4": {"add": true, "name": "زروق", "ord": 4, "parent": "a5b1"}, "R5m5": {"add": true, "name": "بتول", "ord": 5, "parent": "a5b1"}, "S": {"name": "شكاك"}, "S1": {"name": "فحل"}, "S1a": {"name": "عوض الله"}, "S1a1": {"name": "محمد"}, "S1b": {"name": "خير الله"}, "S2": {"name": "نعمة"}, "T": {"name": "طه"}, "TB1": {"add": true, "name": "عاتكة", "ord": 1, "parent": "AH1"}, "TB2": {"add": true, "name": "محمد", "ord": 2, "parent": "AH1"}, "TB3": {"add": true, "name": "الخير", "ord": 3, "parent": "AH1"}, "TB4": {"add": true, "name": "حسن", "ord": 4, "parent": "AH1"}, "Tx1": {"name": "علي"}, "YS1": {"add": true, "name": "عثمان", "ord": 1, "parent": "a1b1c1"}, "YS10": {"add": true, "name": "عباس", "ord": 10, "parent": "a1b1c1"}, "YS2": {"add": true, "name": "سعد", "ord": 2, "parent": "a1b1c1"}, "YS3": {"add": true, "name": "سمية", "ord": 3, "parent": "a1b1c1"}, "YS4": {"add": true, "name": "عز الدين", "ord": 4, "parent": "a1b1c1"}, "YS5": {"add": true, "name": "الصادق", "ord": 5, "parent": "a1b1c1"}, "YS6": {"add": true, "name": "طارق", "ord": 6, "parent": "a1b1c1"}, "YS7": {"add": true, "name": "وليد", "ord": 7, "parent": "a1b1c1"}, "YS8": {"add": true, "name": "أمل", "ord": 8, "parent": "a1b1c1"}, "YS9": {"add": true, "name": "سيف الدين", "ord": 9, "parent": "a1b1c1"}, "ZN1": {"add": true, "name": "حسن", "ord": 1, "parent": "A3k9"}, "ZN2": {"add": true, "name": "محمد", "ord": 2, "parent": "A3k9", "sub": "يُلقّب الخديوي"}, "ZN3": {"add": true, "name": "حسب الرسول", "ord": 3, "parent": "A3k9"}, "ZN4": {"add": true, "name": "عثمان", "ord": 4, "parent": "A3k9"}, "a1": {"name": "محمد", "sp": "HH6", "sub": "زوجته: أم نعيم بنت حاج حمد — أمه: حسينة بنت محمود"}, "a10": {"del": true}, "a11": {"del": true}, "a12": {"del": true}, "a13": {"del": true}, "a14": {"del": true}, "a15": {"del": true}, "a1b1": {"name": "أحمد", "sub": "يُلقّب حسنين — زوجته: السريرة"}, "a1b1c1": {"name": "يوسف", "sub": "زوجته: السارة بنت عباس بن محمد بن دعاك"}, "a1b1c2": {"name": "عبد الله", "sub": "زوجته: فاطمة بنت عباس بن محمد بن دعاك"}, "a1b1c3": {"name": "ياسين"}, "a1b2": {"name": "محمود", "sp": "A2k6", "sub": "زوجته: مهدية بنت الطاهر بن دعاك"}, "a1b2c1": {"name": "عبد القادر", "sp": "KH4", "sub": "زوجته: السارة بنت خالد بن الطاهر بن دعاك"}, "a1b2c2": {"name": "إبراهيم", "sub": "زوجته: عائشة العوض سليمان"}, "a1b2c3": {"name": "عبد الوهاب", "sub": "زوجته من البرقيق في بنقلة — لم ينجب"}, "a1b2c4": {"name": "حسينة", "sub": "زوجها: محمد كرومة"}, "a1b3": {"name": "عباس", "sub": "زوجته: زينب بنت سعد"}, "a1b3c1": {"name": "محمد", "sub": "زوجته: خادم الله بنت ياسين السليك"}, "a1b3c2": {"name": "عبد المجيد", "sub": "زوجته من أسرة الكد"}, "a1b3c3": {"name": "السارة", "sp": "a1b1c1", "sub": "زوجها: يوسف بن أحمد بن محمد بن دعاك — أبناؤها في فرعه"}, "a1b4": {"name": "أم الحسين", "sub": "زوجها: الحسين — لم تنجب"}, "a1b4c1": {"del": true}, "a1b4c2": {"del": true}, "a1b4c3": {"del": true}, "a1b4c4": {"del": true}, "a2": {"name": "الطاهر", "sub": "زوجته: آمنة بت كيقه — أمه: حسينة بنت محمود"}, "a2b1": {"name": "محمد", "sp": "A1k6", "sub": "زوجتاه: فاطمة بنت محمد بن دعاك، وزوجة من كلي (شندي)"}, "a2b1c1": {"name": "أبشر", "sub": "أمه: فاطمة بنت محمد بن دعاك — زوجته: فاطمة حمد سمهن"}, "a2b1c2": {"name": "عبد الله", "sub": "أمه من كلي في شندي — توفي قبل أن يتزوج"}, "a2b1c3": {"del": true}, "a2b2": {"name": "نفيسة", "sub": "زوجها: أبكر بن أحمد بن دعاك"}, "a2b3": {"name": "خالد", "sub": "زوجتاه: من ربك ومن الرنك"}, "a2b3c1": {"name": "ستنا", "sub": "أمها من ربك"}, "a2b3c2": {"name": "هاشم", "sub": "أمه من ربك"}, "a2b3c3": {"name": "محمد اللمين", "sub": "أمه من الرنك"}, "a2b4": {"name": "عائشة", "sub": "زوجها: محمد البقوق"}, "a2b4c1": {"name": "عمر"}, "a2b4c2": {"name": "عباس"}, "a2b4c3": {"name": "بشير"}, "a2b4c4": {"del": true}, "a3": {"name": "أحمد", "sub": "زوجته: عائشة بنت فضل المولى — أمه: حسينة بنت محمود"}, "a3b1": {"name": "فاطمة", "sp": "A2k5", "sub": "زوجها: عبد الرحمن بن الطاهر بن دعاك — أبناؤها في فرعه"}, "a3b1c1": {"del": true}, "a3b1c2": {"del": true}, "a3b1c3": {"del": true}, "a3b2": {"name": "المبارك"}, "a3b2c1": {"del": true}, "a3b2c2": {"del": true}, "a3b2c3": {"del": true}, "a3b2c4": {"del": true}, "a3b3": {"name": "إلياس", "sub": "زوجته: نفيسة"}, "a3b3c1": {"name": "مدينة"}, "a3b3c2": {"name": "زهرة"}, "a3b3c3": {"name": "رية"}, "a3b4": {"name": "محمد", "sub": "زوجتاه: عائشة بنت مصطفى، بنت بلك"}, "a3b4c1": {"del": true}, "a3b4c2": {"del": true}, "a3b4c3": {"del": true}, "a3b4c4": {"del": true}, "a4": {"name": "عثمان", "sub": "أمه من حلة يونس"}, "a4b1": {"name": "بابكر"}, "a4b1c1": {"name": "الشام"}, "a4b1c2": {"name": "السارة"}, "a4b1c3": {"name": "زبيدة"}, "a4b2": {"name": "طيفور"}, "a4b2c1": {"name": "فاطمة"}, "a4b2c2": {"name": "زينب"}, "a4b2c3": {"name": "حواء"}, "a4b2c4": {"name": "مريم"}, "a4b3": {"name": "خليل"}, "a4b3c1": {"name": "ربيعة"}, "a4b3c2": {"name": "بسينة"}, "a4b3c3": {"name": "محمد"}, "a4b4": {"name": "محمد", "sub": "يُلقّب ود الريد"}, "a4b4c1": {"sub": "ابن — الاسم لاحقاً"}, "a4b4c2": {"sub": "بنت — الاسم لاحقاً"}, "a4b4c3": {"del": true}, "a4b4c4": {"del": true}, "a5": {"name": "الريح", "sub": "زوجته من حلة يونس — أمه من حلة يونس"}, "a5b1": {"name": "محمد"}, "a5b1c1": {"name": "عبد المنعم"}, "a5b1c2": {"name": "جليلة"}, "a5b1c3": {"name": "نفيسة"}, "a5b2": {"name": "حسن"}, "a5b2c1": {"name": "علي"}, "a5b2c2": {"name": "عبد الناصر"}, "a5b2c3": {"name": "بلة"}, "a5b2c4": {"del": true}, "a5b3": {"name": "آمنة", "sp": "HH4", "sub": "زوجها: مصطفى بن حاج حمد"}, "a5b3c1": {"name": "خديجة", "ord": 1, "parent": "HH4", "sp": "Q2", "sub": "أمها: آمنة بنت الريح بن دعاك — زوجها: فضل المولى بن محمد عوض الله"}, "a5b3c2": {"name": "نفيسة", "ord": 2, "parent": "HH4", "sp": "a3b2", "sub": "أمها: آمنة بنت الريح بن دعاك — زوجها: المبارك بن أحمد بن دعاك"}, "a5b3c3": {"name": "عائشة", "ord": 3, "parent": "HH4", "sp": "a3b4", "sub": "أمها: آمنة بنت الريح بن دعاك — زوجها: محمد بن أحمد بن دعاك"}, "a5b4": {"del": true}, "a6": {"name": "الحسين", "sub": "توفي صبياً — أمه من حلة يونس"}, "a6b1": {"del": true}, "a6b2": {"del": true}, "a6b3": {"del": true}, "a6b4": {"del": true}, "a7": {"name": "فاطمة", "sub": "زوجها: أحمد محمد سليمان — أمها من حلة يونس"}, "a7b1": {"name": "محمد"}, "a7b1c1": {"name": "آمنة"}, "a7b1c2": {"name": "عائشة"}, "a7b1c3": {"name": "الحسن"}, "a7b2": {"name": "النافشة", "sub": "زوجها: أحمد سومي"}, "a7b2c1": {"name": "عائشة"}, "a7b2c2": {"name": "عبد القادر"}, "a7b2c3": {"name": "رقية"}, "a7b2c4": {"name": "أم جاهين"}, "a7b3": {"del": true}, "a7b4": {"del": true}, "a8": {"del": true}, "a9": {"del": true}, "m2": {"name": "مدني"}, "m2s1": {"del": true}, "m2s2": {"name": "طه"}, "m2s2c1": {"name": "علي"}, "m2s2c1d1": {"name": "مختار"}, "m2s2c1d2": {"del": true}, "m2s2c2": {"del": true}, "m2s2c3": {"del": true}, "m2s3": {"name": "إبراهيم"}, "m2s4": {"name": "الطاهر"}, "m2s4c1": {"name": "حاج حمد"}, "m2s4c1d1": {"name": "عائشة", "sub": "زوجها: جيب السيد"}, "m2s4c1d2": {"name": "فاطمة"}, "m2s4c2": {"del": true}, "m2s4c3": {"del": true}, "m2s5": {"del": true}}, "title": ""}</script>
+<script>
+{
+const CX=594.5,CY=690,A0=187,A1=-7,MAXD=7;
+const BL=70,BW=118,BT0=24,PAGE={w:1189,h:841},RG=[null];for(let d=1;d<=7;d++){const i=38+(d-1)*76;RG.push({i,o:i+BL})}
+const LEAF=[0].concat(RG.slice(1).map(g=>RG[7].i/g.i*1.05));
+const NAVY="#0b2545";
+const SKEL={};
+const add=(id,parent,ord)=>SKEL[id]={id,parent,ord};
+add("T",null,1);add("Tx1",null,0);
+add("L1","Tx1",1);add("L2","L1",1);add("L3","L2",1);
+add("m2","T",1);add("S","T",2);
+add("S1","S",1);add("S2","S",2);add("S1a","S1",1);add("S1b","S1",2);add("S1a1","S1a",1);
+add("Q1","S1a1",1);add("Q2","S1a1",2);add("Q3","S1a1",3);add("Q1a","Q1",1);
+["Q2a","Q2b","Q2c","Q2d"].forEach((q,i)=>add(q,"Q2",i+1));
+for(let s=1;s<=5;s++){const S="m2s"+s;add(S,"m2",s);
+  if(s===3)continue;
+  for(let c=1;c<=3;c++){const C=S+"c"+c;add(C,S,c);for(let d=1;d<=2;d++)add(C+"d"+d,C,d)}}
+add("D","m2s3",1);
+for(let a=1;a<=15;a++){const A="a"+a;add(A,"D",a);
+  for(let b=1;b<=4;b++){const B=A+"b"+b;add(B,A,b);
+    const k=b%2?3:4;for(let c=1;c<=k;c++)add(B+"c"+c,B,c);}}
+
+let HL=new Set(),ED=false,docs={},title="",db=null,dl=null,sel=null,zoom=1,view="t",nodes={},kids={};
+const $=i=>document.getElementById(i);
+try{const sn=JSON.parse($("snap").textContent);docs=sn.docs||{};title=sn.title||""}catch(e){}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function build(){
+  nodes={};kids={};
+  for(const id in SKEL){const d=docs[id];if(d&&d.del)continue;nodes[id]={...SKEL[id],...(d&&d.parent?{parent:d.parent,ord:+(d.ord??SKEL[id].ord)}:{}),name:(d&&d.name)||"",sub:(d&&d.sub)||""}}
+  for(const id in docs){const d=docs[id];if(!d.add||d.del)continue;nodes[id]={id,parent:d.parent,ord:+d.ord||0,name:d.name||"",sub:d.sub||"",added:1}}
+  for(const id in nodes){const n=nodes[id];(kids[n.parent]=kids[n.parent]||[]).push(n)}
+  for(const p in kids)kids[p].sort((x,y)=>x.ord-y.ord);
+  const setD=(p,d)=>(kids[p]||[]).forEach(n=>{n.depth=d;setD(n.id,d+1)});
+  for(const r of ["Tx1","T"])if(nodes[r]){nodes[r].depth=0;setD(r,1)}
+  for(const id in nodes){const n=nodes[id];if(n.depth===undefined||n.depth>MAXD)delete nodes[id]}
+  for(const p in kids)kids[p]=kids[p].filter(n=>nodes[n.id]);
+}
+const K=id=>kids[id]||[];
+function w(id){const n=nodes[id],k=K(id),s=k.reduce((t,c)=>t+w(c.id),0);return Math.max(s,LEAF[n.depth]||1)}
+function lay(id,a0,a1){const n=nodes[id];n.a=(a0+a1)/2;n.sp=a0-a1;const k=K(id),W=k.reduce((s,c)=>s+w(c.id),0);
+  const pad=(a0-a1)*(1-Math.min(1,W/w(id)))/2;let a=a0-pad;const span=(a0-a1)-2*pad;
+  k.forEach(c=>{const s=span*w(c.id)/W;lay(c.id,a,a-s);a-=s})}
+
+function fs(name,L,T){const n=Math.max([...name].length,3);return Math.max(1.8,Math.min(T*0.66,L*0.92/(n*0.52)))}
+function svg(clean){
+  build();const N0=nodes,K0=kids;
+  const vis=id=>{const n=N0[id];return !!(n&&(n.depth<=1||n.name.trim()||n.sub.trim()||(K0[id]||[]).some(c=>vis(c.id))))};
+  nodes={};for(const id in N0)if(vis(id))nodes[id]=N0[id];kids={};for(const p in K0)kids[p]=K0[p].filter(c=>nodes[c.id]);
+  try{return svgIn(clean)}finally{nodes=N0;kids=K0}}
+function svgIn(clean){
+  let lines="",boxes="";
+  const R1=K("Tx1").concat(K("T"));
+  if(R1.length){const k=R1,W0=k.reduce((s,c)=>s+w(c.id),0),ww=k.map(c=>Math.max(w(c.id),W0*.02)),W=ww.reduce((a,b)=>a+b,0);let a=A0;
+    k.forEach((c,i)=>{const s=(A0-A1)*ww[i]/W;lay(c.id,a,a-s);a-=s})}
+  for(const id of ["m2","m2s3","D"])if(nodes[id])nodes[id].a=90;
+  let mu=1e9;for(const id in nodes){const n=nodes[id];if(n.depth>=1)mu=Math.min(mu,(RG[n.depth].i+35)*n.sp*Math.PI/180*.84)}
+  const KS=Math.max((BW+8)/76,BT0/mu),RS=RG.map(g=>g&&{i:g.i*KS,o:g.i*KS+BW}),RO=RS[7].i+BW;
+  const CX=RO+40,CY=RO+150,PW=Math.round(CX*2),PH=Math.round(CY+Math.max(120,RO*.13+60));PAGE.w=PW;PAGE.h=PH;
+  const r=nodes.T,RX={Tx1:CX-96,T:CX+96},BT=BT0,BL=BW;
+  const pt=(rad,a)=>[CX+rad*Math.cos(a*Math.PI/180),CY-rad*Math.sin(a*Math.PI/180)];
+  const PAL=[["#dbe8f7","#3a6ea5"],["#fde2cf","#c4652a"],["#efe0f5","#8a4fa3"],["#fff1c2","#a8840f"],["#d6f0ef","#2f8b86"],["#fbdbe3","#b8476a"],["#e6e2d6","#7a6a45"],["#e0e4fb","#4a56b0"],["#f6e3d3","#9a5b2f"],["#e4ecf2","#4f6577"],["#ffd9d6","#b5443b"],["#d9f2fb","#1f7fa3"],["#f2e8b8","#8c7414"],["#f3dcf7","#a03fb3"],["#dde7d2","#5e7046"],["#ffe7c7","#c27a12"],["#d8dcef","#3e4a86"],["#f9d9ea","#a8326f"],["#d4ece3","#3b7d68"],["#eadfd2","#80603f"]];
+  const SW=[0,.7,.6,.55,.5,.4,.35,.3],pa=p=>nodes[p]&&nodes[p].a!==undefined?nodes[p].a:(p==="Tx1"?200:-20);
+  const grp=[...new Set(Object.values(nodes).filter(n=>n.depth>=1).map(n=>n.parent))].sort((a,b)=>(nodes[a].depth-nodes[b].depth)||(pa(b)-pa(a)));
+  const GC={},GI={};let ci=0,prev=-1,pd=-1;
+  grp.forEach(p=>{const d=nodes[p].depth;if(d!==pd){prev=-1;pd=d}const own=GI[nodes[p].parent];
+    let k=ci%PAL.length,t=0;while((k===own||k===prev)&&t<PAL.length){ci++;k=ci%PAL.length;t++}
+    GI[p]=k;GC[p]=PAL[k];prev=k;ci++});
+  const st=n=>{const c=GC[n.parent]||PAL[0];return{f:c[0],s:c[1],sw:SW[n.depth],c:NAVY}};
+  for(const id in nodes){const n=nodes[id];if(n.depth<1)continue;
+    const g=RS[n.depth],[x1,y1]=n.depth===1?[RX[n.parent],CY+46]:pt(RS[n.depth-1].o,nodes[n.parent].a),[x2,y2]=pt(g.i,n.a);
+    lines+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+    const isD=id==="D",rm=(g.i+g.o)/2,L=isD?270:BL,T=isD?64:BT,[x,y]=pt(rm,n.a),rot=(isD||id==="m2"||id==="m2s3")?0:n.a<=90?-n.a:180-n.a,s=isD?{f:"#111111",s:"#d4af37",sw:3.2,c:"#ffffff"}:st(n),f=T*.72;
+    boxes+=`<g class="n${!clean&&sel===id?" sel":""}${!clean&&HL.has(id)?" hit":""}" data-id="${id}" transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(2)})"><rect x="${(-L/2).toFixed(1)}" y="${(-T/2).toFixed(2)}" width="${L}" height="${T.toFixed(2)}" rx="${(T/5).toFixed(2)}" fill="${s.f}" stroke="${s.s}" stroke-width="${s.sw}"/>`+(isD?`<rect x="${(-L/2-7).toFixed(1)}" y="${(-T/2-7).toFixed(2)}" width="${L+14}" height="${(T+14).toFixed(2)}" rx="${(T/4+4).toFixed(2)}" fill="none" stroke="#d4af37" stroke-width="2"/><rect x="${(-L/2+5).toFixed(1)}" y="${(-T/2+5).toFixed(2)}" width="${L-10}" height="${(T-10).toFixed(2)}" rx="${(T/6).toFixed(2)}" fill="none" stroke="#d4af37" stroke-width=".8" opacity=".7"/>`:"")+
+      (isD?`<text x="0" y="${(-T*.08).toFixed(1)}" font-family="Aref Ruqaa, Amiri, serif" font-weight="700" font-size="${(T*.58).toFixed(1)}" fill="#f1d27a" text-anchor="middle" dominant-baseline="central" direction="rtl">${esc(n.name)}</text>`+(n.sub?`<text x="0" y="${(T*.33).toFixed(1)}" font-size="${Math.min(T*.13,L*.9/([...n.sub].length*.5)).toFixed(1)}" fill="#ffffff" opacity=".85" text-anchor="middle" dominant-baseline="central" direction="rtl">${esc(n.sub)}</text>`:""):lbl(n,0,0,f,T,s.c,n.depth<=2,L))+`</g>`}
+  const MC=["#c9a227","#d1343f","#2563c9","#8b3fb8","#e07b12","#0f8a8a","#c2387f","#7a4a1e","#1b2f6b","#5b6b00","#d4552b","#3f7fbf"];let mi=0;const done={};for(const id in nodes){const n=nodes[id],d0=docs[id],sp=d0&&d0.sp,m=sp&&nodes[sp],pk=[id,sp].sort().join();if(!m||done[pk]||n.depth<1||m.depth<1)continue;done[pk]=1;const mc=MC[mi++%MC.length];
+    {const g1=RS[n.depth],g2=RS[m.depth],[ax,ay]=pt(g1.i-4,n.a),[bx,by]=pt(g2.i-4,m.a);
+      boxes+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${mc}" stroke-width="${(BT/14).toFixed(2)}" stroke-dasharray="${(BT/5).toFixed(1)} ${(BT/8).toFixed(1)}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${(BT/8).toFixed(1)}" fill="${mc}"/><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(BT/8).toFixed(1)}" fill="${mc}"/>`}}
+  const ry=CY+46,rh=42,RW=180;
+  ["Tx1","T"].forEach(id=>{const n=nodes[id];if(!n)return;const x=RX[id];
+    boxes+=`<g class="n${!clean&&sel===id?" sel":""}" data-id="${id}"><rect x="${x-RW/2}" y="${ry}" width="${RW}" height="${rh}" rx="3" fill="${NAVY}" stroke="#c9a227" stroke-width="1"/>`+lbl(n,x,ry+rh/2+rh*.04,rh*.86,rh*1.2,"#ffffff",1,RW)+`</g>`});
+  if(nodes.T&&nodes.Tx1)lines+=`<line x1="${CX-6}" y1="${(ry+rh/2).toFixed(1)}" x2="${CX+6}" y2="${(ry+rh/2).toFixed(1)}" stroke="#c9a227" stroke-width=".8"/>`;
+  const t=title||"شجرة عائلة آل دعاك";
+  return `<rect width="${PW}" height="${PH}" fill="#ffffff"/>`+
+    `<text x="${CX}" y="${(PW*.045).toFixed(0)}" font-family="Amiri, serif" font-weight="700" font-size="${(PW*.03).toFixed(0)}" fill="${NAVY}" text-anchor="middle" direction="rtl">${esc(t)}</text>`+
+    `<line x1="${CX-PW*.14}" y1="${(PW*.056).toFixed(0)}" x2="${CX+PW*.14}" y2="${(PW*.056).toFixed(0)}" stroke="#c9a227" stroke-width="${(PW/1000).toFixed(1)}"/>`+
+    `<g stroke="#9db3ce" stroke-width=".35" fill="none">${lines}</g>`+
+    `<g font-family="Noto Naskh Arabic, Amiri, Arial, sans-serif">${boxes}</g>`;
+}
+function lbl(n,x,y,f,T,c,b,L){if(!n.name&&!n.sub)return"";const fw=b?' font-weight="600"':"",at=`text-anchor="middle" dominant-baseline="central" direction="rtl" fill="${c}"`;
+  if(n.sub&&T>=16){const f1=Math.min(f,T*(L>200?.58:.45),L*.9/(Math.max([...n.name].length,3)*.5)),f2=Math.min(T*(L>200?.16:.22),L*.94/([...n.sub].length*.5));return `<text x="${x}" y="${(y-T*.14).toFixed(2)}" font-size="${f1.toFixed(2)}" ${at}${fw}>${esc(n.name)}</text><text x="${x}" y="${(y+T*.3).toFixed(2)}" font-size="${f2.toFixed(2)}" ${at} opacity=".85">${esc(n.sub)}</text>`}
+  const nl=Math.max([...n.name].length,2),fz=Math.min(f,T*.72,L*.9/(nl*.5)),rest=L*.9-nl*fz*.5-fz,f2=n.sub?Math.min(fz*.62,rest/(([...n.sub].length+2)*.5)):0;
+  return `<text x="${x}" y="${y}" font-size="${fz.toFixed(2)}" ${at}${fw}>${esc(n.name)}`+(n.sub&&f2>1?` <tspan font-size="${f2.toFixed(2)}" font-weight="400" opacity=".85">(${esc(n.sub)})</tspan>`:"")+`</text>`}
+function stats(){let t=0,d=0;for(const id in nodes){t++;if(nodes[id].name.trim())d++}$("done").textContent=d;$("total").textContent=t}
+function paint(){$("svg").innerHTML=svg(false);$("svg").setAttribute("viewBox",`0 0 ${PAGE.w} ${PAGE.h}`);const h=$("hint");if(h)h.textContent=`اضغط على أي اسم لترى نسبه. كبّر وصغّر بإصبعين، أو اضغط مرتين للتكبير. مقاس الطباعة: ${(PAGE.w/10).toFixed(0)} × ${(PAGE.h/10).toFixed(0)} سم.`}
+function draw(){paint();stats();if(view==="l")list(false)}
+
+function pathOf(id){const p=[];let n=nodes[id];while(n&&n.depth>=0){p.unshift(n.name||"(بدون اسم)");n=nodes[n.parent]}return p}
+const lvl=d=>d===0?"الجذر":"الجيل "+d;
+function openEd(id){sel=id;const n=nodes[id];if(!n)return;$("ed").hidden=false;
+  $("edp").textContent=lvl(n.depth)+(n.depth>1?" — من نسل: "+pathOf(n.parent).join(" ← "):"");
+  $("edn").value=n.name;$("eds").value=n.sub;$("edn").readOnly=$("eds").readOnly=!ED;$("eds").hidden=!ED&&!n.sub;$("ek").hidden=!(n.depth>=0&&n.depth<MAXD);$("ex").hidden=n.depth===0;$("es").hidden=n.depth===0;
+  paint();if(ED)setTimeout(()=>$("edn").focus(),30)}
+function closeEd(){flush();sel=null;$("ed").hidden=true;draw()}
+
+const timers={};
+function setName(id,v){setF(id,"name",v)}
+function setF(id,k,v){if(!ED)return;const n=nodes[id];if(!n||n[k]===v)return;n[k]=v;docs[id]={...(docs[id]||{}),[k]:v};
+  clearTimeout(timers[id]);timers[id]=setTimeout(()=>save(id),600);paint();stats()}
+function flush(){for(const id in timers){if(id==="_t")continue;clearTimeout(timers[id]);save(id)}}
+const busy={};
+async function save(id){delete timers[id];if(busy[id]){busy[id]=2;return}busy[id]=1;
+  try{if(db){const d=docs[id];if(d)await db.doc("nodes/"+id).set({...d});else await db.doc("nodes/"+id).delete()}else keepLocal()}
+  catch(e){$("note").textContent="تعذّر الحفظ: "+(e&&e.code||"")}
+  const again=busy[id]===2;delete busy[id];if(again)save(id)}
+function keepLocal(){try{localStorage.setItem("ftree3",JSON.stringify({docs,title}))}catch(e){}}
+const nid=()=>"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function addKid(p){if(!ED)return;const k=K(p),o=k.length?k[k.length-1].ord+1:1,id=nid();docs[id]={add:true,parent:p,ord:o,name:""};save(id);build();return id}
+function addSib(id){if(!ED)return;const n=nodes[id],k=K(n.parent),i=k.indexOf(n),nx=k[i+1],o=nx?(n.ord+nx.ord)/2:n.ord+1,nn=nid();
+  docs[nn]={add:true,parent:n.parent,ord:o,name:""};save(nn);build();return nn}
+function del(id){if(!ED)return;const n=nodes[id];if(!n)return;if(n.added){delete docs[id]}else docs[id]={...(docs[id]||{}),del:true};save(id);build()}
+const desc=id=>K(id).reduce((s,n)=>s+1+desc(n.id),0);
+
+$("svg").addEventListener("click",e=>{const g=e.target.closest(".n");if(g)openEd(g.dataset.id)});
+$("edn").addEventListener("input",e=>setName(sel,e.target.value));$("eds").addEventListener("input",e=>setF(sel,"sub",e.target.value));
+$("edn").addEventListener("keydown",e=>{if(e.key==="Enter")closeEd()});
+$("ec").onclick=closeEd;
+$("ek").onclick=()=>{flush();const id=addKid(sel);draw();openEd(id)};
+$("es").onclick=()=>{flush();const id=addSib(sel);draw();openEd(id)};
+let armed=0;
+$("ex").onclick=()=>{const c=desc(sel);
+  if(!armed){armed=1;$("ex").textContent=c?"تأكيد حذفه مع نسله ("+c+")":"تأكيد الحذف";setTimeout(()=>{armed=0;$("ex").textContent="حذف"},4000);return}
+  armed=0;$("ex").textContent="حذف";del(sel);sel=null;$("ed").hidden=true;draw()};
+
+function setZoom(z){zoom=Math.max(1,Math.min(14,z));$("svg").style.width=(zoom*100)+"%";$("zl").textContent=Math.round(zoom*100)+"%"}
+$("zi").onclick=()=>{const sc=$("sc"),cx=(sc.scrollLeft+sc.clientWidth/2)/sc.scrollWidth,cy=(sc.scrollTop+sc.clientHeight/2)/sc.scrollHeight;setZoom(zoom*1.5);
+  sc.scrollLeft=cx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=cy*sc.scrollHeight-sc.clientHeight/2};
+$("zo").onclick=()=>setZoom(zoom/1.5);
+{const sc=$("sc"),P=new Map();let d0=0,z0=1;
+  const zoomAt=(z,fx,fy)=>{const r=sc.getBoundingClientRect(),x=fx-r.left,y=fy-r.top,px=(sc.scrollLeft+x)/sc.scrollWidth,py=(sc.scrollTop+y)/sc.scrollHeight;setZoom(z);sc.scrollLeft=px*sc.scrollWidth-x;sc.scrollTop=py*sc.scrollHeight-y};
+  const two=()=>{const [a,b]=[...P.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
+  sc.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const t=two();d0=t.d;z0=zoom}});
+  sc.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2&&d0){const t=two();zoomAt(z0*t.d/d0,t.x,t.y)}});
+  const up=e=>{P.delete(e.pointerId);if(P.size<2)d0=0};
+  ["pointerup","pointercancel","pointerleave"].forEach(t=>sc.addEventListener(t,up));
+  sc.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+  sc.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();zoomAt(zoom*Math.exp(-e.deltaY/200),e.clientX,e.clientY)},{passive:false});
+  let lt=0;sc.addEventListener("pointerup",e=>{if(e.pointerType!=="touch"||e.target.closest(".n"))return;const n=Date.now();if(n-lt<300){zoomAt(zoom<4?zoom*2:1,e.clientX,e.clientY);lt=0}else lt=n});
+  sc.addEventListener("dblclick",e=>{if(e.target.closest(".n"))return;zoomAt(zoom<4?zoom*2:1,e.clientX,e.clientY)})}
+
+function tab(v){view=v;$("tT").setAttribute("aria-selected",v==="t");$("tL").setAttribute("aria-selected",v==="l");
+  $("tree").hidden=v!=="t";$("zoom").hidden=v!=="t";$("list").hidden=v!=="l";if(v==="l"){closeEd();list(true)}else draw()}
+$("tT").onclick=()=>tab("t");$("tL").onclick=()=>tab("l");
+const NRM=t=>String(t||"").replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
+function search(v){const q=NRM(v),box=$("qr");HL=new Set();
+  if(!q){box.hidden=true;paint();return}
+  const hits=Object.values(nodes).filter(n=>n.depth>=0&&(NRM(n.name).includes(q)||NRM(n.sub).includes(q)));
+  hits.forEach(n=>HL.add(n.id));paint();
+  box.innerHTML=hits.length?hits.slice(0,40).map(n=>`<button data-go="${n.id}"><b>${esc(n.name||"(بدون اسم)")}</b><span>${esc(pathOf(n.parent).reverse().join(" ← ")||"الجذر")}${n.sub?" · "+esc(n.sub):""}</span></button>`).join("")+(hits.length>40?`<p>و${hits.length-40} نتيجة أخرى، اكتب أكثر لتضييق البحث.</p>`:""):`<p>لا يوجد اسم بهذا.</p>`;
+  box.hidden=false}
+function goTo(id){$("qr").hidden=true;if(view!=="t")tab("t");if(zoom<3)setZoom(3);openEd(id);
+  requestAnimationFrame(()=>{const g=document.querySelector(`#svg .n[data-id="${id}"]`),sc=$("sc");if(!g)return;const a=g.getBoundingClientRect(),b=sc.getBoundingClientRect();
+    sc.scrollLeft+=a.left+a.width/2-(b.left+b.width/2);sc.scrollTop+=a.top+a.height/2-(b.top+b.height/2);sc.scrollIntoView({block:"start",behavior:"smooth"})})}
+$("q").addEventListener("input",e=>search(e.target.value));
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=$("qr").querySelector("[data-go]");if(f)goTo(f.dataset.go)}if(e.key==="Escape"){e.target.value="";search("")}});
+$("qr").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)goTo(b.dataset.go)});
+
+let sig="";
+function list(force){
+  const s=Object.keys(nodes).sort().join();
+  if(!force&&s===sig){document.querySelectorAll("#list input[data-id]").forEach(i=>{if(i!==document.activeElement&&nodes[i.dataset.id])i.value=nodes[i.dataset.id].name});return}
+  if(!force&&document.activeElement&&document.activeElement.closest("#list"))return;
+  sig=s;const open=new Set([...document.querySelectorAll("#list details[open]")].map(d=>d.dataset.id));
+  const f=(n,lab)=>`<div class="f"><label>${lab}</label><input data-id="${n.id}" value="${esc(n.name)}" placeholder="${ED?"اكتب الاسم":""}"${ED?"":" readonly"}>`+
+    (n.depth>=0&&n.depth<MAXD?`<button data-a="${n.id}" aria-label="إضافة ابن" title="إضافة ابن أو بنت">+</button>`:"")+
+    (n.depth!==0?`<button data-x="${n.id}" aria-label="حذف" title="حذف">×</button>`:"")+`</div>`;
+  const rec=p=>K(p).map((c,i)=>`<div class="d2">`+f(c,"ابن "+(i+1))+rec(c.id)+`</div>`).join("");
+  let h=`<div class="lt">العنوان</div><div class="f"><label>عنوان الشجرة</label><input id="ttl" value="${esc(title)}" placeholder="شجرة عائلة …"${ED?"":" readonly"}></div>`;
+  ["T","Tx1"].forEach(rid=>{const rt=nodes[rid];if(!rt)return;
+    h+=`<div class="lt">نسل ${esc(rt.name)||"الجذر"}</div>`+f(rt,"الجذر");
+    K(rid).forEach((a,i)=>{h+=`<details class="g" data-id="${a.id}"${open.has(a.id)?" open":""}><summary><span>${i+1}. ${esc(a.name)||"ابن بدون اسم"}</span><span class="c">${desc(a.id)} اسم تحته</span></summary><div class="b">`+f(a,"الاسم")+rec(a.id)+`</div></details>`});
+    h+=`<button class="add" data-a="${rid}">+ ابن جديد لـ${esc(rt.name)||"الجذر"}</button>`});
+  h+=`<p style="font-size:14px;color:var(--soft)">زر + يضيف ابناً أو بنتاً تحت الاسم، وزر × يحذفه. لكتابة الزوج أو الزوجة أو الأم تحت الاسم، اضغط على المستطيل في تبويب الشجرة.</p>`;
+  $("list").innerHTML=h;
+}
+$("list").addEventListener("input",e=>{if(!ED)return;const i=e.target;if(i.id==="ttl"){title=i.value;clearTimeout(timers._t);timers._t=setTimeout(saveTitle,600);return}
+  if(i.dataset.id){setName(i.dataset.id,i.value);const s=i.closest("details");if(s&&s.dataset.id===i.dataset.id)s.querySelector("summary span").textContent=i.value||"ابن بدون اسم"}});
+$("list").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.a){flush();const id=addKid(b.dataset.a);stats();list(true);const i=document.querySelector(`#list input[data-id="${id}"]`);if(i){i.closest("details")?.setAttribute("open","");i.focus()}}
+  if(b.dataset.x){if(b.dataset.armed){del(b.dataset.x);stats();list(true)}else{b.dataset.armed=1;b.textContent="؟";b.title="اضغط مرة ثانية للحذف";setTimeout(()=>{delete b.dataset.armed;b.textContent="×"},3000)}}});
+async function saveTitle(){delete timers._t;try{if(db)await db.doc("meta/info").set({title});else keepLocal()}catch(e){}}
+
+$("dl").onclick=async()=>{flush();const inner=svg(true),s=`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${PAGE.w}mm" height="${PAGE.h}mm" viewBox="0 0 ${PAGE.w} ${PAGE.h}">`+inner+`</svg>`;
+  try{await dl.save({filename:"شجرة-عائلة-آل-دعاك.svg",data:s});$("note").textContent="تم التنزيل. افتحه في المتصفح وأرسله للمطبعة."}
+  catch(e){if(e&&e.code!=="declined")$("note").textContent="تعذّر التنزيل هنا. اطلب من Claude ملف PDF جاهزاً للطباعة."}};
+
+draw();
+(async()=>{
+  let to=setTimeout(()=>{$("note").textContent="جاري تحميل آخر الأسماء…"},10000);
+  try{dl=await window.claude?.use("downloads")}catch(e){}
+  if(dl)$("dl").hidden=false;
+  ED=false; /* للعرض فقط: لا أحد يستطيع التعديل */
+  try{db=await window.claude?.use("db")}catch(e){}
+  if(!db){clearTimeout(to);$("note").textContent="";draw();return}
+  db.collection("nodes").onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(to);$("note").textContent=ED?"ما تكتبه يُحفظ تلقائياً ويظهر لكل من يفتح الموقع.":"نسخة للعرض فقط."}
+    const nd={};snap.docs.forEach(d=>{if(d.exists)nd[d.id]=d.data()});
+    for(const id in timers)if(id!=="_t"&&docs[id])nd[id]=docs[id];
+    docs=nd;draw();if(sel&&nodes[sel]&&document.activeElement!==$("edn"))$("edn").value=nodes[sel].name},
+    e=>{clearTimeout(to);$("note").textContent="تعذّر الوصول للحفظ المشترك."});
+  db.doc("meta/info").onSnapshot(s=>{if(s.exists&&!timers._t){title=s.data().title||"";const i=$("ttl");if(i&&i!==document.activeElement)i.value=title;paint()}},()=>{});
+})();
+}
+</script>
+</body>
+</html>
