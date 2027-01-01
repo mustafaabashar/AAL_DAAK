@@ -590,17 +590,27 @@ function speakText(id){const n=nodes[id],f=gF(id),k=K(id).filter(c=>c.name),sp=s
   return t.slice(0,1900)}
 let AUTO=(()=>{try{return localStorage.getItem("autoVoice")!=="off"}catch(e){return true}})(),SAYING=0;
 const ptIdle=()=>{const b=$("pt");SAYING=0;delete b.dataset.on;b.textContent="استمع لمعلوماته"};
-function hush(){try{TTS&&TTS.stop()}catch(e){}try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel()}catch(e){}ptIdle()}
+function hush(){clearTimeout(window.__st);try{AUD.onended=null;AUD.pause()}catch(e){}try{TTS&&TTS.stop()}catch(e){}try{const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel()}catch(e){}ptIdle()}
 window.__utt=[];
 function arVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));return vs.find(v=>/ar[-_](SA|EG|SD)/i.test(v.lang)&&/Maged|Majed|Tarik|Google|Hamed|Naayf|Laila|Mariam/i.test(v.name))||vs.find(v=>/ar[-_](SA|EG|SD)/i.test(v.lang))||vs[0]||null}catch(e){return null}}
 function say(id){hush();if(!id||!nodes[id])return;const t=speakText(id),b=$("pt"),my=++SAYING;b.dataset.on=1;b.textContent="إيقاف";
   if(TTS){(async()=>{try{await TTS.speak(t,{language:"ar"})}catch(e){}if(my===SAYING)ptIdle()})();return}
-  try{const ss=speechSynthesis,v=arVoice(),parts=t.split(/(?<=[.؟!])\s+/).reduce((a,x)=>{if(a.length&&(a[a.length-1]+" "+x).length<180)a[a.length-1]+=" "+x;else a.push(x);return a},[]);
-    window.__utt=parts.map((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang=v?v.lang:"ar-SA";if(v)u.voice=v;u.rate=.95;u.volume=1;
-      if(i===parts.length-1)u.onend=()=>{if(my===SAYING)ptIdle()};u.onerror=e=>{if(my===SAYING&&e.error!=="interrupted"&&e.error!=="canceled")ptIdle()};return u});
-    try{ss.resume()}catch(e){}window.__utt.forEach(u=>ss.speak(u))}catch(e){ptIdle();$("note").textContent="القراءة الصوتية غير متاحة هنا."}}
+  const parts=t.split(/(?<=[.؟!،:])\s+/).reduce((a,x)=>{if(a.length&&(a[a.length-1]+" "+x).length<140)a[a.length-1]+=" "+x;else a.push(x);return a},[]).flatMap(x=>x.length<=190?[x]:x.match(/.{1,180}(\s|$)/g));
+  const v=arVoice();
+  if(!v||!("speechSynthesis" in window)){audioSay(parts,my);return}
+  try{const ss=speechSynthesis;let started=false;
+    window.__utt=parts.map((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang=v.lang;u.voice=v;u.rate=.95;u.volume=1;u.onstart=()=>{started=true};
+      if(i===parts.length-1)u.onend=()=>{if(my===SAYING)ptIdle()};u.onerror=e=>{if(my!==SAYING||e.error==="interrupted"||e.error==="canceled")return;if(!started){ss.cancel();audioSay(parts,my)}else ptIdle()};return u});
+    try{ss.resume()}catch(e){}window.__utt.forEach(u=>ss.speak(u));
+    // the phone accepted the request but never started speaking (no Arabic voice installed): use recorded speech
+    window.__st=setTimeout(()=>{if(!started&&my===SAYING){try{ss.cancel()}catch(e){}audioSay(parts,my)}},1800)}catch(e){audioSay(parts,my)}}
+const AUD=new Audio();AUD.preload="auto";window.__aud=AUD;window.__aud=AUD;
+function audioSay(parts,my){let i=0;const next=()=>{if(my!==SAYING)return;if(i>=parts.length){ptIdle();return}
+    AUD.src="https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=ar&q="+encodeURIComponent(parts[i++]);
+    AUD.play().catch(()=>{if(my===SAYING){ptIdle();$("note").textContent="تعذّر تشغيل الصوت. تأكد من الاتصال بالإنترنت ومن رفع صوت الجوال."}})};
+  AUD.onended=next;AUD.onerror=()=>{if(my===SAYING)next()};next()}
 // iPhone: unlock speech on the first touch
-{const un=()=>{try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}removeEventListener("touchend",un,true);removeEventListener("click",un,true)};addEventListener("touchend",un,true);addEventListener("click",un,true)}
+{const un=()=>{try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}try{AUD.muted=true;AUD.src="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq";AUD.play().then(()=>{AUD.pause();AUD.muted=false}).catch(()=>{AUD.muted=false})}catch(e){}removeEventListener("touchend",un,true);removeEventListener("click",un,true)};addEventListener("touchend",un,true);addEventListener("click",un,true)}
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
 $("pt").onclick=()=>{if(!sel)return;if($("pt").dataset.on)hush();else say(sel)};
 const avShow=()=>{const b=$("av");b.textContent=AUTO?"🔊 صوت":"🔇 صامت";b.setAttribute("aria-pressed",AUTO);if(LANG==="en")trDom(b)};
