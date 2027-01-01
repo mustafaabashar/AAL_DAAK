@@ -35,11 +35,13 @@ header h1{margin:0;font:700 34px/1.1 Amiri,serif}
 header p{margin:4px 0 0;color:#c7d3e6;font-size:15px}
 #prog{font-size:15px;color:#fff;background:#ffffff1f;border-radius:999px;padding:6px 14px;white-space:nowrap}
 #prog b{color:var(--acc)}
+#av{background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:6px 14px;font-size:15px;min-height:36px;cursor:pointer}
+@media(max-width:480px){#prog,#av,#lg{font-size:13px!important;padding-inline:10px!important}}
 #lg{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px;min-height:36px;cursor:pointer}
 </style>
 <header><div class="w">
   <div><h1>شجرة آل دعاك</h1><p id="hs">اضغط على أي اسم لترى نسبه وكل معلوماته، أو اعرف القرابة بين أي شخصين.</p></div>
-  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div id="prog"><b id="done">0</b> <span class="nm">اسماً</span> <span class="of">·</span> <b id="total">0</b> <span class="gn">أجيال</span></div><button id="lg" class="notr" type="button" aria-label="Language">English</button></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div id="prog"><b id="done">0</b> <span class="nm">اسماً</span> <span class="of">·</span> <b id="total">0</b> <span class="gn">أجيال</span></div><button id="av" type="button" aria-pressed="true">🔊 صوت</button><button id="lg" class="notr" type="button" aria-label="Language">English</button></div>
 </div></header>
 
 <style>
@@ -237,6 +239,7 @@ const EN_RX=EN_PH.slice().sort((a,b)=>b[0].length-a[0].length).map(([a,b])=>[new
 function EN(t){if(!t)return t;t=String(t);for(const [rx,b] of EN_RX)t=t.replace(rx,(m,p1)=>p1+b);
   return t.replace(/[\u0621-\u064A\u0640\u064B-\u0652]+/g,enWord).replace(/،/g,",").replace(/[٠-٩]/g,d=>String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/\s+/g," ").trim()}
 const EN_UI=[
+["🔊 صوت","🔊 Sound"],["🔇 صامت","🔇 Muted"],
 ["اضغط على أي اسم لترى نسبه وكل معلوماته، أو اعرف القرابة بين أي شخصين.","Tap any name to see their lineage and details, or find how any two people are related."],["صلة القرابة بين شخصين","How two people are related"],["صلة القرابة","Kinship"],["اعرض القرابة","Show kinship"],["الشخص الأول، مثل: معاذ عمر","First person, e.g. Moaz Omar"],["الشخص الثاني، مثل: ياسر محمد الأمين","Second person, e.g. Yasir Mohamed Al-Amin"],["إغلاق","Close"],["اكتب بالصوت","Type by voice"],["بحث بالصوت","Voice search"],["استمع لمعلوماته","Listen (Arabic)"],["نسخ رابطه","Copy link"],["تم النسخ ✓","Copied ✓"],["انسخ:","Copy:"],["قرابته مع شخص آخر","Kinship with someone else"],["لا يوجد أبناء مسجّلون","No children recorded"],["معلومات","Details"],["الأبناء","Children"],["إخوتها","Siblings"],["إخوته","Siblings"],["الزوجة","Wife"],["الزوج","Husband"],["الأم","Mother"],["الأب","Father"],["رحمها الله","May God have mercy on her"],["رحمه الله","May God have mercy on him"],["القراءة الصوتية غير متاحة هنا.","Reading aloud isn't available here."],["إيقاف","Stop"],["لا يوجد اسم بهذا.","No name matches."],["اعرضها في الشجرة","Show in the tree"],["مسح","Clear"],["اختر الاسمين من القائمة التي تظهر وأنت تكتب.","Pick both names from the list that appears as you type."],["أسمعك… قل الاسم، مثل: معاذ عمر، أو: القرابة بين فلان وفلان","Listening… say a name in Arabic, e.g. معاذ عمر"],["أسمعك… قل الاسم","Listening… say the name"],["البحث بالصوت غير متاح داخل هذا التطبيق. اضغط زر الميكروفون في لوحة مفاتيح جوالك وقل الاسم، وسيظهر مباشرة.","Voice search isn't available in this browser. Tap the microphone on your phone's keyboard and say the name instead."],
 ["شجرة آل دعاك","Al-Daak Tree"],["كبّر بإصبعين، أو ابحث عن اسمك فوق","Pinch to zoom, or search for your name above"],
 ["الشريط الأسود في طرف المستطيل يعني أن صاحبه متوفّى، رحمهم الله. كبّر وصغّر بإصبعين أو اضغط مرتين على الشجرة، وحرّكها بإصبع واحد. ابحث عن اسمك في خانة البحث، واضغط على أي اسم لترى نسبه ومعلوماته.","A black strip at the end of a box means the person has passed away, may God have mercy on them. Pinch with two fingers or double-tap the tree to zoom, and drag with one finger to move. Search for your name in Arabic or English, and tap any name to see their lineage and details."],
@@ -427,8 +430,8 @@ const lvl=d=>d===0?"الجيل الأول":"الجيل "+String(d+1).replace(/\d
 function openEd(id){sel=id;const n=nodes[id];if(!n)return;$("ed").hidden=false;
   $("edp").textContent=lvl(n.depth)+(n.depth>1?" — من نسل: "+pathOf(n.parent).join(" ← "):"");
   $("edn").value=ED?n.name:NM(n.name);$("eds").value=ED?n.sub:NM(n.sub);$("edn").readOnly=$("eds").readOnly=!ED;$("eds").hidden=!ED;
-  $("edp").hidden=!ED;$("edn").hidden=!ED;if(!KEEP)PTH=pathSet(id);KEEP=0;card(id);paint();if(ED)setTimeout(()=>$("edn").focus(),30)}
-function closeEd(){flush();sel=null;PTH=new Set();try{TTS&&TTS.stop()}catch(e){}$("ed").hidden=true;draw()}
+  $("edp").hidden=!ED;$("edn").hidden=!ED;if(!KEEP)PTH=pathSet(id);KEEP=0;card(id);paint();if(AUTO&&!ED)setTimeout(()=>say(id),0);if(ED)setTimeout(()=>$("edn").focus(),30)}
+function closeEd(){flush();sel=null;PTH=new Set();hush();$("ed").hidden=true;draw()}
 
 const timers={};
 function setName(id,v){setF(id,"name",v)}
@@ -581,14 +584,22 @@ function card(id){const n=nodes[id],el=$("pc");if(!n){el.innerHTML="";return}
 function speakText(id){const n=nodes[id],f=gF(id),k=K(id).filter(c=>c.name),sp=spouses(id),p=nodes[n.parent];
   let t=nasab(id)+(RIP(n)?(f?"، رحمها الله":"، رحمه الله"):"")+". من "+lvl(n.depth)+".";
   if(n.sub)t+=" "+n.sub+".";
-  if(p)t+=(f?" والدها ":" والده ")+(gF(p.id)?"والدته ":"")+fullName(p)+".";
+  if(p)t+=" "+(gF(p.id)?(f?"والدتها":"والدته"):(f?"والدها":"والده"))+" "+fullName(p)+".";
   if(sp.length)t+=(f?" زوجها ":" زوجته ")+sp.map(s=>fullName(nodes[s])).join(" و ")+".";
   t+=k.length?(f?" أنجبت ":" له من الأبناء ")+k.length+": "+k.map(c=>c.name).join("، ")+".":" لا يوجد أبناء مسجّلون.";
   return t.slice(0,1900)}
-$("pt").onclick=async()=>{if(!sel)return;const t=speakText(sel),b=$("pt");
-  if(TTS){if(b.dataset.on){TTS.stop();return}try{b.dataset.on=1;b.textContent="إيقاف";await TTS.speak(t,{language:"ar"})}catch(e){}delete b.dataset.on;b.textContent="استمع لمعلوماته";return}
-  try{const ss=speechSynthesis;if(ss.speaking){ss.cancel();return}const u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.95;
-    const v=ss.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}catch(e){$("note").textContent="القراءة الصوتية غير متاحة هنا."}};
+let AUTO=(()=>{try{return localStorage.getItem("autoVoice")!=="off"}catch(e){return true}})(),SAYING=0;
+const ptIdle=()=>{const b=$("pt");SAYING=0;delete b.dataset.on;b.textContent="استمع لمعلوماته"};
+function hush(){try{TTS&&TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}ptIdle()}
+async function say(id){hush();if(!id||!nodes[id])return;const t=speakText(id),b=$("pt"),my=++SAYING;b.dataset.on=1;b.textContent="إيقاف";
+  if(TTS){try{await TTS.speak(t,{language:"ar"})}catch(e){}if(my===SAYING)ptIdle();return}
+  try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.95;
+    const vs=ss.getVoices().filter(v=>/^ar/i.test(v.lang)),v=vs.find(v=>/ar-(SA|EG|SD)/i.test(v.lang))||vs[0];if(v)u.voice=v;
+    u.onend=u.onerror=()=>{if(my===SAYING)ptIdle()};ss.speak(u)}catch(e){ptIdle();$("note").textContent="القراءة الصوتية غير متاحة هنا."}}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+$("pt").onclick=()=>{if(!sel)return;if($("pt").dataset.on)hush();else say(sel)};
+const avShow=()=>{const b=$("av");b.textContent=AUTO?"🔊 صوت":"🔇 صامت";b.setAttribute("aria-pressed",AUTO);if(LANG==="en")trDom(b)};
+$("av").onclick=()=>{AUTO=!AUTO;try{localStorage.setItem("autoVoice",AUTO?"on":"off")}catch(e){}if(!AUTO)hush();else if(sel&&!$("ed").hidden)say(sel);avShow()};avShow();
 $("pl").onclick=async()=>{if(!sel)return;const u=ART_URL+"#p-"+sel,b=$("pl");try{history.replaceState(null,"","#p-"+sel)}catch(e){}
   try{await navigator.clipboard.writeText(u);b.textContent="تم النسخ ✓"}catch(e){b.textContent="انسخ: "+u}setTimeout(()=>b.textContent="نسخ رابطه",4000)};
 const kOpen=()=>{$("kin").hidden=false},kClose=()=>{$("kin").hidden=true;for(const k of ["k1s","k2s"])$(k).hidden=true};
